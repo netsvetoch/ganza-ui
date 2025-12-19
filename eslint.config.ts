@@ -1,36 +1,35 @@
-/* eslint-disable @typescript-eslint/naming-convention */
 import { defineConfigWithVueTs, vueTsConfigs } from "@vue/eslint-config-typescript";
 import importPlugin from "eslint-plugin-import";
-import perfectionist from "eslint-plugin-perfectionist";
-import eslintPluginPrettier from "eslint-plugin-prettier/recommended";
+import perfectionistPlugin from "eslint-plugin-perfectionist";
+import prettierPlugin from "eslint-plugin-prettier/recommended";
 // @ts-expect-error - no types available
-import pluginPromise from "eslint-plugin-promise";
+import promisePlugin from "eslint-plugin-promise";
 // @ts-expect-error - no types available
-import pluginSecurity from "eslint-plugin-security";
-import eslintPluginUnicorn from "eslint-plugin-unicorn";
-import pluginVue from "eslint-plugin-vue";
-import { configs as tseslint } from "typescript-eslint";
+import securityPlugin from "eslint-plugin-security";
+import unicornPlugin from "eslint-plugin-unicorn";
+import vuePlugin from "eslint-plugin-vue";
+import { configs as tseslintPlugin } from "typescript-eslint";
 
 export default defineConfigWithVueTs(
 	{
 		ignores: ["**/*.d.ts", "dist", "node_modules", "src/shared/ui", "src/widgets/components", "src/shared/api/autogen"],
 	},
 	{ files: ["**/*.{js,mjs,cjs,ts,vue}"] },
-	tseslint.all,
-	perfectionist.configs["recommended-natural"],
+	tseslintPlugin.all,
+	perfectionistPlugin.configs["recommended-natural"],
 	importPlugin.flatConfigs.recommended,
 	importPlugin.flatConfigs.typescript,
-	eslintPluginUnicorn.configs.all,
-	pluginSecurity.configs.recommended,
-	pluginPromise.configs["flat/recommended"],
-	pluginVue.configs["flat/recommended"],
+	unicornPlugin.configs.all,
+	securityPlugin.configs.recommended,
+	promisePlugin.configs["flat/recommended"],
+	vuePlugin.configs["flat/recommended"],
 	vueTsConfigs.all,
 	{
 		rules: {
 			"@typescript-eslint/consistent-return": "off",
 			"@typescript-eslint/explicit-function-return-type": "off",
 			"@typescript-eslint/explicit-module-boundary-types": "off",
-			"@typescript-eslint/naming-convention": "warn",
+			"@typescript-eslint/naming-convention": "off",
 			"@typescript-eslint/no-magic-numbers": "off",
 			"@typescript-eslint/no-unsafe-argument": "warn",
 			"@typescript-eslint/prefer-readonly-parameter-types": "off",
@@ -59,5 +58,5 @@ export default defineConfigWithVueTs(
 			},
 		},
 	},
-	eslintPluginPrettier
+	prettierPlugin
 );

@@ -12,9 +12,9 @@
 	"iconLibrary": "lucide",
 	"aliases": {
 		"components": "@/widgets",
-		"utils": "@/shared/helpers",
+		"utils": "@/shared/helpers/utils.ts",
 		"ui": "@/shared/ui",
-		"lib": "@/shared/lib",
+		"lib": "@/shared/helpers",
 		"composables": "@/shared/composables"
 	},
 	"registries": {}

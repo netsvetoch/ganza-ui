@@ -1,6 +1,7 @@
 /** @type {import('stylelint').Config} */
 export default {
 	extends: ["stylelint-config-recommended-vue", "stylelint-config-recess-order"],
+	ignoreFiles: ["dist/**", "node_modules/**"],
 	plugins: [
 		"@stylistic/stylelint-plugin",
 		"stylelint-high-performance-animation",
@@ -15,9 +16,9 @@ export default {
 		"color-function-notation": "modern",
 		"csstools/use-nesting": "always",
 		"plugin/no-low-performance-animation-properties": true,
-		"plugin/use-baseline": [true, { available: "newly" }],
+		"plugin/use-baseline": [true, { available: "widely" }],
 		"plugin/use-logical-properties-and-values": [true, { severity: "error" }],
 		"plugin/use-logical-units": [true, { severity: "error" }],
-		"selector-max-compound-selectors": 1,
+		"selector-max-compound-selectors": 2,
 	},
 };
