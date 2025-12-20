@@ -1,8 +1,35 @@
-import { createRouter, createWebHashHistory } from "vue-router";
+import { createRouter, createWebHashHistory, type RouteRecordRaw } from "vue-router";
 
-import HomePage from "@/pages/HomePage.vue";
+import DashboardPage from "@/pages/DashboardPage.vue";
+import CreateOrderPage from "@/pages/orders/CreateOrderPage.vue";
+import OrdersPage from "@/pages/orders/OrdersPage.vue";
 
-const routes = [{ component: HomePage, path: "/" }];
+const routes = [
+	{
+		component: DashboardPage,
+		name: "dashboard",
+		path: "/dashboard",
+	},
+	{
+		children: [
+			{
+				component: CreateOrderPage,
+				name: "order-create",
+				path: "create",
+			},
+			{
+				component: OrdersPage,
+				name: "order-list",
+				path: "",
+			},
+		],
+		path: "/orders",
+	},
+	{
+		path: "/",
+		redirect: "/dashboard",
+	},
+] satisfies RouteRecordRaw[];
 
 export const router = createRouter({
 	history: createWebHashHistory(),
