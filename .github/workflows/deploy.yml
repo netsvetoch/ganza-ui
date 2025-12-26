@@ -1,8 +1,9 @@
 name: Deploy to Yandex Cloud S3
 
 on:
-  release:
-    types: [published]
+  push:
+    branches:
+      - main
 
 jobs:
   build-and-deploy:
@@ -25,11 +26,12 @@ jobs:
         run: npm run build
 
       - name: Deploy to Yandex Cloud S3
-        uses: yc-actions/yc-s3-upload@v1
+        uses: yc-actions/yc-obj-storage-upload@v3
         with:
           yc-sa-json-credentials: ${{ secrets.YC_SA_JSON_CREDENTIALS }}
           bucket: ${{ secrets.YC_S3_BUCKET }}
           root: dist
+          include: "**/*"
           clear: true
           cache-control: |
             *.html: no-cache, no-store, must-revalidate
