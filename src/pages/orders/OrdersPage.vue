@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Button } from "@/shared/ui/button";
 import ContentLayout from "@/widgets/ContentLayout.vue";
+
+import OrdersTable from "./OrdersTable.vue";
 </script>
 <template>
 	<ContentLayout>
@@ -10,5 +12,7 @@ import ContentLayout from "@/widgets/ContentLayout.vue";
 				<RouterLink to="/orders/create">Create Order</RouterLink>
 			</Button>
 		</template>
+
+		<OrdersTable />
 	</ContentLayout>
 </template>

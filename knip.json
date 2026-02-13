@@ -1,5 +1,11 @@
 {
-	"ignore": ["prettier.config.js", "openapi-ts.config.ts", "src/shared/ui/**", "src/widgets/components/**"],
+	"ignore": [
+		"prettier.config.js",
+		"openapi-ts.config.ts",
+		"src/shared/ui/**",
+		"src/widgets/components/**",
+		"src/db/**"
+	],
 	"entry": ["src/main.ts"],
 	"project": ["**/*.{js,ts,tsx,vue}"]
 }
